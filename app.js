@@ -158,6 +158,11 @@
     return (lang === 'ka' && cat.category_ka) || cat.category || '—';
   }
 
+  // The contents page shows a category's group name when it has one.
+  function contentsName(cat) {
+    return (lang === 'ka' && cat.group_ka) || cat.group || categoryName(cat);
+  }
+
   // Accepts web links, Google Drive share links and local paths such as images/a.jpg.
   function imageUrl(v) {
     v = String(v || '').trim();
@@ -254,7 +259,12 @@
     data.categories.forEach(function (cat) {
       var products = data.products.filter(function (p) { return p.category === cat.category; });
       if (!products.length) return;
-      contents.entries.push({ cat: cat, page: pages.length + 1 });
+      // Categories that share a group (e.g. the four whisky types) show as one line on the contents page.
+      var group = String(cat.group || '').trim();
+      var last = contents.entries[contents.entries.length - 1];
+      if (!(group && last && last.group === group)) {
+        contents.entries.push({ cat: cat, group: group, page: pages.length + 1 });
+      }
       paginate(products).forEach(function (chunk) {
         pages.push({ type: 'products', cat: cat, products: chunk });
       });
@@ -302,7 +312,7 @@
         '<div class="contents-head">' + tree() + '<h2 class="display">' + esc(s('contents_title')) + '</h2></div>' +
         '<ol class="toc">' + p.entries.map(function (e) {
           return '<li><a href="#p' + e.page + '">' +
-            '<span class="toc-name display">' + esc(categoryName(e.cat)) + '</span>' +
+            '<span class="toc-name display">' + esc(contentsName(e.cat)) + '</span>' +
             '<span class="toc-page">' + e.page + '</span></a></li>';
         }).join('') + '</ol>' + footer(n) + '</div>';
     },
