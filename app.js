@@ -225,10 +225,11 @@
         for (var i = 0; i < items.length; i += size) pages.push(items.slice(i, i + size));
         return;
       }
-      // An empty slot (null) fills out the row so the next product starts on a new one.
+      // An empty slot fills out the row so the next product starts on a new one.
       var pad = g.rowBefore && current.length % PER_ROW ? PER_ROW - current.length % PER_ROW : 0;
       if (current.length + pad + items.length > PER_PAGE) { flush(); pad = 0; }
-      for (var k = 0; k < pad; k++) current.push(null);
+      // On a phone the grid is two wide, so only an odd count needs one filler there.
+      for (var k = 0; k < pad; k++) current.push({ gap: true, phone: k === 0 && current.length % 2 === 1 });
       current = current.concat(items);
     });
     flush();
@@ -330,7 +331,7 @@
       return '<div class="in products">' +
         '<h2 class="category display"><span>' + esc(categoryName(p.cat)) + '</span>' + tree(true) + '</h2>' +
         '<div class="product-grid">' + p.products.map(function (item) {
-          if (!item) return '<div class="product product-gap" aria-hidden="true"></div>';
+          if (item.gap) return '<div class="product product-gap' + (item.phone ? ' gap-phone' : '') + '" aria-hidden="true"></div>';
           // A product whose abv is 0 (e.g. "0%") gets a small alcohol-free sticker on its photo.
           var abv = String(item.abv || '').replace('%', '').replace(',', '.').trim();
           var zero = abv !== '' && parseFloat(abv) === 0 ?

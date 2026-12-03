@@ -294,14 +294,16 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
   .folio { left: 16px; right: 16px; bottom: 20px; font-size: 11px; }
 
   .cover { padding: 32px 24px; height: min(calc(100svh - 53px), 720px); }
-  .cover-text { width: 100%; height: 100%; padding: 32px 20px; gap: 20px; }
-  .cover .logo { height: 3.4em; }
-  .cover-main .tree { height: 6em; }
-  .cover-main h1 { font-size: 3.6em; }
+  .cover-text { width: 100%; height: 100%; padding: 32px 20px; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  .cover .logo { height: 3em; }
+  .cover-main { width: 100%; }
+  .cover-main .tree { height: 5em; }
+  .cover-main h1 { font-size: 2.15em; overflow-wrap: anywhere; }
+  .cover-tagline { font-size: 1.1em; line-height: 1.45; margin-top: .5em; }
 
   .intro h2 { font-size: 2.4em; }
 
-  .contents { grid-template-columns: 1fr; gap: 24px; }
+  .contents { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .contents h2 { font-size: 2.6em; }
   .toc-name { font-size: 1.4em; }
 
@@ -311,11 +313,12 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
   .product { grid-row: auto; grid-template-rows: auto 1fr; gap: 10px; }
   .product .photo { aspect-ratio: 3 / 4; }
   .product-gap { display: none; }
+  .product-gap.gap-phone { display: block; } /* keeps a "row" break on the two-column grid */
   .product-meta { flex-wrap: wrap; gap: 2px 8px; }
 
-  .contact { grid-template-columns: 1fr; gap: 36px; }
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .contact-lead { gap: 40px; }
-  .contact h2 { font-size: 2.8em; }
+  .contact h2 { font-size: 2.2em; overflow-wrap: anywhere; }
 }
 
 /* ---------- PDF: one slide per landscape 16:9 page ---------- */
