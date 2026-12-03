@@ -1,0 +1,62 @@
+// SAMPLE CONTENT ONLY: shown until a Google Sheet is connected in config.js.
+// Product names, prices and contact details here are placeholders, not real offers.
+window.CATALOGUE_SAMPLE = {
+  "settings": [
+    {"key":"brand_name","ka":"Alcorium","en":"Alcorium","help":"Company name, shown on the cover and in the footers"},
+    {"key":"default_language","ka":"ka","en":"","help":"Language shown first: ka or en"},
+    {"key":"logo_on_light","ka":"","en":"","help":"Logo for cream backgrounds (link or images/logo.png). Blank = company name as text"},
+    {"key":"logo_on_dark","ka":"","en":"","help":"Logo for burgundy backgrounds. Blank = company name as text"},
+    {"key":"cover_title","ka":"კორპორატიული შეთავაზება","en":"Corporate Offer","help":"Main cover title"},
+    {"key":"cover_tagline","ka":"საახალწლო საჩუქრები გუნდისა და პარტნიორებისთვის","en":"New Year gifts for your team and partners","help":"Line directly under the cover title"},
+    {"key":"cover_eyebrow","ka":"საახალწლო კატალოგი","en":"New Year Catalogue","help":"Small line near the bottom of the cover, before the year"},
+    {"key":"cover_year","ka":"2027","en":"2027","help":"Year on the cover"},
+    {"key":"cover_subtitle","ka":"","en":"","help":"Last line on the cover"},
+    {"key":"cover_image","ka":"","en":"","help":"Optional photo behind the cover card. Blank = tartan"},
+    {"key":"intro_title","ka":"კორპორატიული შეკვეთები","en":"Corporate orders","help":"Welcome page title. Leave the intro text blank to remove this page"},
+    {"key":"intro_text","ka":"","en":"","help":"Welcome page text. Line breaks are kept"},
+    {"key":"contents_title","ka":"კატეგორიები","en":"Categories","help":"Contents page title"},
+    {"key":"currency","ka":"₾","en":"₾","help":"Shown after every price"},
+    {"key":"price_note","ka":"ფასები მითითებულია ერთ ბოთლზე.","en":"Prices are per bottle.","help":"Small note on the contact page"},
+    {"key":"legal_note","ka":"18 წლამდე პირებზე ალკოჰოლის მიყიდვა აკრძალულია.","en":"Not for sale to persons under 18.","help":"Age or legal notice on the contact page. Check the wording you are required to use"},
+    {"key":"contact_title","ka":"დაგვიკავშირდით","en":"Get in touch","help":"Last page title"},
+    {"key":"contact_text","ka":"შეკვეთისთვის მოგვწერეთ ან დაგვირეკეთ.","en":"To place an order, call or write to us.","help":"Last page text"},
+    {"key":"phone","ka":"032 288 89 80","en":"032 288 89 80","help":"Shown on the last page and in the footers"},
+    {"key":"email","ka":"","en":"","help":"Shown on the last page"},
+    {"key":"website","ka":"www.alcoriumstore.ge","en":"www.alcoriumstore.ge","help":"Shown on the last page and in the footers"},
+    {"key":"address","ka":"","en":"","help":"Shown on the last page. Blank = hidden"}
+  ],
+  "categories": [
+    {"category":"Whisky","category_ka":"ვისკი"},
+    {"category":"Champagne & Sparkling","category_ka":"შამპანური და ცქრიალა"},
+    {"category":"Vodka","category_ka":"არაყი"},
+    {"category":"Gin","category_ka":"ჯინი"},
+    {"category":"Cognac & Brandy","category_ka":"კონიაკი და ბრენდი"},
+    {"category":"Wine","category_ka":"ღვინო"}
+  ],
+  "products": [
+    {"category":"Whisky","name":"Sample Highland Single Malt 12 Y.O.","volume":"700 ml","price":"145","image":""},
+    {"category":"Whisky","name":"Sample Speyside Single Malt 15 Y.O.","volume":"700 ml","price":"210","image":""},
+    {"category":"Whisky","name":"Sample Blended Scotch","volume":"1 L","price":"95","image":""},
+    {"category":"Whisky","name":"Sample Kentucky Bourbon","volume":"750 ml","price":"110","image":""},
+    {"category":"Whisky","name":"Sample Irish Whiskey","volume":"700 ml","price":"85","image":""},
+    {"category":"Whisky","name":"Sample Japanese Blended Whisky","volume":"700 ml","price":"260","image":""},
+    {"category":"Champagne & Sparkling","name":"Sample Champagne Brut","volume":"750 ml","price":"190","image":""},
+    {"category":"Champagne & Sparkling","name":"Sample Champagne Rosé","volume":"750 ml","price":"240","image":""},
+    {"category":"Champagne & Sparkling","name":"Sample Prosecco","volume":"750 ml","price":"45","image":""},
+    {"category":"Champagne & Sparkling","name":"Sample Sparkling Brut","volume":"750 ml","price":"38","image":""},
+    {"category":"Vodka","name":"Sample Premium Vodka","volume":"700 ml","price":"70","image":""},
+    {"category":"Vodka","name":"Sample Wheat Vodka","volume":"1 L","price":"60","image":""},
+    {"category":"Vodka","name":"Sample Rye Vodka","volume":"500 ml","price":"35","image":""},
+    {"category":"Gin","name":"Sample London Dry Gin","volume":"700 ml","price":"75","image":""},
+    {"category":"Gin","name":"Sample Botanical Gin","volume":"700 ml","price":"95","image":""},
+    {"category":"Cognac & Brandy","name":"Sample Cognac VS","volume":"700 ml","price":"120","image":""},
+    {"category":"Cognac & Brandy","name":"Sample Cognac VSOP","volume":"700 ml","price":"185","image":""},
+    {"category":"Cognac & Brandy","name":"Sample Cognac XO","volume":"700 ml","price":"480","image":""},
+    {"category":"Cognac & Brandy","name":"Sample Aged Brandy","volume":"500 ml","price":"65","image":""},
+    {"category":"Wine","name":"Sample Saperavi","volume":"750 ml","price":"32","image":""},
+    {"category":"Wine","name":"Sample Mukuzani","volume":"750 ml","price":"36","image":""},
+    {"category":"Wine","name":"Sample Tsinandali","volume":"750 ml","price":"28","image":""},
+    {"category":"Wine","name":"Sample Kindzmarauli","volume":"750 ml","price":"34","image":""},
+    {"category":"Wine","name":"Sample Rkatsiteli Qvevri","volume":"750 ml","price":"42","image":""}
+  ]
+};

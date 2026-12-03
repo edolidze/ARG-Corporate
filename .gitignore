@@ -1,0 +1,5 @@
+# Working copies, backups and drafts: not part of the website
+.claude/
+Alcorium-Catalogue-Template*.xlsx
+Photos/report.csv
+~$*
