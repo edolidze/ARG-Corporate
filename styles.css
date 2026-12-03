@@ -297,6 +297,7 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 24px 12px; }
   .product { grid-row: auto; grid-template-rows: auto 1fr; gap: 10px; }
   .product .photo { aspect-ratio: 3 / 4; }
+  .product-gap { display: none; }
   .product-meta { flex-wrap: wrap; gap: 2px 8px; }
 
   .contact { grid-template-columns: 1fr; gap: 36px; }

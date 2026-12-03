@@ -2,6 +2,7 @@
   'use strict';
 
   var PER_PAGE = 8;  // Every product page holds this many: two rows of four. The grid is in styles.css.
+  var PER_ROW = 4;
   var BIG_BRAND = 7; // A brand with this many products or more gets its own page(s), not shared with others.
   var REQUIRED_COLUMNS = { Settings: 'key', Categories: 'category', Products: 'name' };
 
@@ -205,10 +206,12 @@
     products.forEach(function (p) {
       var last = groups[groups.length - 1];
       var brand = String(p.brand || '').trim();
-      // A mark in the new_page column starts a fresh page at that product.
-      var breakHere = !!String(p.new_page || '').trim();
-      if (last && brand && last.brand === brand && !breakHere) last.items.push(p);
-      else groups.push({ brand: brand, items: [p], breakBefore: breakHere });
+      // The new_page column: "row" (or "ხაზი") starts a new row at that product, any other mark a new page.
+      var mark = String(p.new_page || '').trim().toLowerCase();
+      var rowBreak = mark === 'row' || mark === 'ხაზი';
+      var pageBreak = !!mark && !rowBreak;
+      if (last && brand && last.brand === brand && !mark) last.items.push(p);
+      else groups.push({ brand: brand, items: [p], breakBefore: pageBreak, rowBefore: rowBreak });
     });
     var pages = [], current = [];
     function flush() { if (current.length) pages.push(current); current = []; }
@@ -222,7 +225,10 @@
         for (var i = 0; i < items.length; i += size) pages.push(items.slice(i, i + size));
         return;
       }
-      if (current.length + items.length > PER_PAGE) flush();
+      // An empty slot (null) fills out the row so the next product starts on a new one.
+      var pad = g.rowBefore && current.length % PER_ROW ? PER_ROW - current.length % PER_ROW : 0;
+      if (current.length + pad + items.length > PER_PAGE) { flush(); pad = 0; }
+      for (var k = 0; k < pad; k++) current.push(null);
       current = current.concat(items);
     });
     flush();
@@ -324,6 +330,7 @@
       return '<div class="in products">' +
         '<h2 class="category display"><span>' + esc(categoryName(p.cat)) + '</span>' + tree(true) + '</h2>' +
         '<div class="product-grid">' + p.products.map(function (item) {
+          if (!item) return '<div class="product product-gap" aria-hidden="true"></div>';
           return '<article class="product">' + photo(item.image, item.name) +
             '<div class="product-text">' +
               '<h3>' + esc(item.name) + '</h3>' +
