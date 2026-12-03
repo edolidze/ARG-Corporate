@@ -13,7 +13,7 @@
       loading: 'კატალოგი იტვირთება…',
       failed: 'კატალოგი ვერ ჩაიტვირთა. გთხოვთ, განაახლოთ გვერდი.',
       sample: 'ნიმუში: ნაჩვენებია სატესტო შინაარსი, ჯერ არ არის დაკავშირებული Google Sheet.',
-      onRequest: 'ფასი მოთხოვნით',
+      onRequest: 'ფასი მოთხოვნით', alc: 'ალკ.',
       phone: 'ტელეფონი', email: 'ელფოსტა', website: 'ვებგვერდი', address: 'მისამართი'
     },
     en: {
@@ -22,7 +22,7 @@
       loading: 'Loading the catalogue…',
       failed: 'The catalogue could not be loaded. Please refresh the page.',
       sample: 'Sample: showing test content because no Google Sheet is connected yet.',
-      onRequest: 'Price on request',
+      onRequest: 'Price on request', alc: 'alc.',
       phone: 'Phone', email: 'Email', website: 'Website', address: 'Address'
     }
   };
@@ -235,11 +235,11 @@
     return pages;
   }
 
-  function photo(src, alt) {
+  function photo(src, alt, extra) {
     var url = imageUrl(src);
     var initial = (s('brand_name') || 'A').charAt(0);
     return '<div class="photo"><span class="photo-mark" aria-hidden="true">' + esc(initial) + '</span>' +
-      (url ? '<img src="' + esc(url) + '" alt="' + esc(alt) + '" loading="lazy">' : '') + '</div>';
+      (url ? '<img src="' + esc(url) + '" alt="' + esc(alt) + '" loading="lazy">' : '') + (extra || '') + '</div>';
   }
 
   // The Alcorium logo ships with the site; a logo link in the sheet still takes priority.
@@ -331,7 +331,11 @@
         '<h2 class="category display"><span>' + esc(categoryName(p.cat)) + '</span>' + tree(true) + '</h2>' +
         '<div class="product-grid">' + p.products.map(function (item) {
           if (!item) return '<div class="product product-gap" aria-hidden="true"></div>';
-          return '<article class="product">' + photo(item.image, item.name) +
+          // A product whose abv is 0 (e.g. "0%") gets a small alcohol-free sticker on its photo.
+          var abv = String(item.abv || '').replace('%', '').replace(',', '.').trim();
+          var zero = abv !== '' && parseFloat(abv) === 0 ?
+            '<span class="zero-badge"><b>0%</b>' + esc(UI[lang].alc) + '</span>' : '';
+          return '<article class="product">' + photo(item.image, item.name, zero) +
             '<div class="product-text">' +
               '<h3>' + esc(item.name) + '</h3>' +
               '<div class="product-meta">' +

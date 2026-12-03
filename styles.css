@@ -137,6 +137,19 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
   background: var(--panel);
 }
 
+/* Alcohol-free sticker, shown when a product's abv is 0. */
+.zero-badge {
+  position: absolute; top: .5em; right: .5em; z-index: 1;
+  width: 3.4em; height: 3.4em; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--tint); color: var(--red);
+  border: 1.5px dashed var(--red);
+  box-shadow: 0 0 0 .22em var(--tint);
+  transform: rotate(-10deg);
+  font-size: .78em; font-weight: 500; line-height: 1; letter-spacing: .02em;
+}
+.zero-badge b { font-size: 1.45em; font-weight: 600; margin-bottom: .1em; }
+
 /* ---------- Cover ---------- */
 
 /* The Alcorium pattern from the guide book: two large red circles and a diagonal band on deep red. */
