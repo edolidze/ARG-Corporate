@@ -20,7 +20,7 @@ The page reads the file each time it opens, so a refresh shows the change.
 
 ## Page layout
 
-Each product page holds 8 products. Within a category, products are grouped by the `brand` column in row order. A brand with 7 or more products gets its own page(s); smaller brands share a page and are never split across two. Both numbers are at the top of `app.js` (`PER_PAGE`, `BIG_BRAND`).
+Each product page holds 8 products. Within a category, products are grouped by the `brand` column in row order. A brand with 7 or more products gets its own page(s); smaller brands share a page and are never split across two. To start a new page at a particular product, put an `x` in its `new_page` column. Both numbers are at the top of `app.js` (`PER_PAGE`, `BIG_BRAND`).
 
 ## Viewing it
 

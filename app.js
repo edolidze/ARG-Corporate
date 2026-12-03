@@ -205,13 +205,16 @@
     products.forEach(function (p) {
       var last = groups[groups.length - 1];
       var brand = String(p.brand || '').trim();
-      if (last && brand && last.brand === brand) last.items.push(p);
-      else groups.push({ brand: brand, items: [p] });
+      // A mark in the new_page column starts a fresh page at that product.
+      var breakHere = !!String(p.new_page || '').trim();
+      if (last && brand && last.brand === brand && !breakHere) last.items.push(p);
+      else groups.push({ brand: brand, items: [p], breakBefore: breakHere });
     });
     var pages = [], current = [];
     function flush() { if (current.length) pages.push(current); current = []; }
     groups.forEach(function (g) {
       var items = g.items;
+      if (g.breakBefore) flush();
       if (items.length >= BIG_BRAND) {
         // Own page(s), split evenly so no page is left with one stray bottle: 9 becomes 5 + 4, not 8 + 1.
         flush();
