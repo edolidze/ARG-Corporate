@@ -22,7 +22,7 @@ window.CATALOGUE_SAMPLE = {
     {"key":"contact_text","ka":"შეკვეთისთვის მოგვწერეთ ან დაგვირეკეთ.","en":"To place an order, call or write to us.","help":"Last page text"},
     {"key":"phone","ka":"032 288 89 80","en":"032 288 89 80","help":"Shown on the last page and in the footers"},
     {"key":"email","ka":"","en":"","help":"Shown on the last page"},
-    {"key":"website","ka":"www.alcoriumstore.ge","en":"www.alcoriumstore.ge","help":"Shown on the last page and in the footers"},
+    {"key":"website","ka":"alcorium-store.ge","en":"alcorium-store.ge","help":"Shown on the last page and in the footers"},
     {"key":"address","ka":"","en":"","help":"Shown on the last page. Blank = hidden"}
   ],
   "categories": [
