@@ -13,7 +13,7 @@
       loading: 'კატალოგი იტვირთება…',
       failed: 'კატალოგი ვერ ჩაიტვირთა. გთხოვთ, განაახლოთ გვერდი.',
       sample: 'ნიმუში: ნაჩვენებია სატესტო შინაარსი, ჯერ არ არის დაკავშირებული Google Sheet.',
-      onRequest: 'ფასი მოთხოვნით', alc: 'ალკ.',
+      onRequest: 'ფასი მოთხოვნით', alc: 'ალკ.', toContents: 'სარჩევი',
       phone: 'ტელეფონი', email: 'ელფოსტა', website: 'ვებგვერდი', address: 'მისამართი'
     },
     en: {
@@ -22,7 +22,7 @@
       loading: 'Loading the catalogue…',
       failed: 'The catalogue could not be loaded. Please refresh the page.',
       sample: 'Sample: showing test content because no Google Sheet is connected yet.',
-      onRequest: 'Price on request', alc: 'alc.',
+      onRequest: 'Price on request', alc: 'alc.', toContents: 'Contents',
       phone: 'Phone', email: 'Email', website: 'Website', address: 'Address'
     }
   };
@@ -394,6 +394,29 @@
     notice.hidden = !usingSample;
     notice.textContent = usingSample ? UI[lang].sample : '';
     revealOnScroll();
+    drawContentsLink(pages);
+  }
+
+  // A floating "back to contents" button, shown once the reader has scrolled past the contents page.
+  var contentsLink;
+  function drawContentsLink(pages) {
+    var at = -1;
+    pages.forEach(function (p, i) { if (at < 0 && p.type === 'contents') at = i; });
+    if (at < 0) return;
+    if (!contentsLink) {
+      contentsLink = document.createElement('a');
+      contentsLink.className = 'to-contents';
+      document.body.appendChild(contentsLink);
+      window.addEventListener('scroll', updateContentsLink, { passive: true });
+    }
+    contentsLink.href = '#p' + (at + 1);
+    contentsLink.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>' +
+      '<span>' + esc(UI[lang].toContents) + '</span>';
+    updateContentsLink();
+  }
+  function updateContentsLink() {
+    var target = contentsLink && document.querySelector(contentsLink.getAttribute('href'));
+    if (target) contentsLink.classList.toggle('shown', target.getBoundingClientRect().bottom < 0);
   }
 
   // Slides ease in once as they arrive. Print and reduced-motion ignore this in the CSS.
