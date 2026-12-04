@@ -125,6 +125,12 @@
     });
 
     var products = raw.products.filter(function (p) { return p.name; });
+    products.forEach(function (p) {
+      p.name = p.name.replace(/\s+/g, ' ');
+      // An abv typed as a number shows as a percentage: 0.43 (a cell formatted as %) or 43 becomes "43%".
+      var n = Number(String(p.abv || '').replace(',', '.'));
+      if (p.abv && !isNaN(n)) p.abv = String(Math.round((n > 0 && n < 1 ? n * 100 : n) * 10) / 10) + '%';
+    });
     // A product's category can be written in English or in Georgian.
     products.forEach(function (p) {
       if (!known[p.category] && byGeorgianName[p.category]) p.category = byGeorgianName[p.category];
