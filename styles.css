@@ -207,6 +207,25 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
 .intro h2 { font-size: 3.2em; color: var(--red); margin-bottom: .6em; }
 .intro .prose { font-size: 1.15em; }
 
+/* ---------- Background of the contents and product pages ---------- */
+
+/* Two overlapping pale circles in the top corner and one at the bottom, after the Alcorium circle pattern,
+   with a thin red bar along the foot of the page, as on the cover card. */
+.contents, .products {
+  /* Drawn as SVG, not CSS gradients, so the circle edges stay clean in the PDF. */
+  --circle-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23fbebee' fill-opacity='.9'/%3E%3C/svg%3E");
+  --circle-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23f7d9df' fill-opacity='1'/%3E%3C/svg%3E");
+  --circle-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23fbebee' fill-opacity='1'/%3E%3C/svg%3E");
+  background:
+    var(--circle-a) right -5.8em top -15.3em / 18em 18em no-repeat,
+    var(--circle-b) right -10.2em top -2.5em / 14em 14em no-repeat,
+    var(--circle-c) left -6em bottom -6em / 12em 12em no-repeat;
+}
+.contents::after, .products::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: .45em;
+  background: var(--red); pointer-events: none;
+}
+
 /* ---------- Contents ---------- */
 
 .contents { display: grid; grid-template-columns: 2fr 3fr; gap: 4em; align-content: center; }
@@ -308,6 +327,12 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
   .toc-name { font-size: 1.4em; }
 
   .products { gap: 16px; }
+  .contents, .products {
+    background:
+      var(--circle-a) right -4em top -10em / 12em 12em no-repeat,
+      var(--circle-b) right -7em top -2em / 9em 9em no-repeat,
+      var(--circle-c) left -4em bottom -4em / 8em 8em no-repeat;
+  }
   .category { font-size: 1.9em; overflow-wrap: anywhere; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 24px 12px; }
   .product { grid-row: auto; grid-template-rows: auto 1fr; gap: 10px; }
