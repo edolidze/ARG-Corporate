@@ -20,7 +20,7 @@ window.CATALOGUE_SAMPLE = {
     {"key":"legal_note","ka":"18 წლამდე პირებზე ალკოჰოლის მიყიდვა აკრძალულია.","en":"Not for sale to persons under 18.","help":"Age or legal notice on the contact page. Check the wording you are required to use"},
     {"key":"contact_title","ka":"დაგვიკავშირდით","en":"Get in touch","help":"Last page title"},
     {"key":"contact_text","ka":"შეკვეთისთვის მოგვწერეთ ან დაგვირეკეთ.","en":"To place an order, call or write to us.","help":"Last page text"},
-    {"key":"phone","ka":"032 288 89 80","en":"032 288 89 80","help":"Shown on the last page and in the footers"},
+    {"key":"phone","ka":"+995 599 67 39 00","en":"+995 599 67 39 00","help":"Shown on the last page and in the footers"},
     {"key":"email","ka":"","en":"","help":"Shown on the last page"},
     {"key":"website","ka":"alcorium-store.ge","en":"alcorium-store.ge","help":"Shown on the last page and in the footers"},
     {"key":"address","ka":"","en":"","help":"Shown on the last page. Blank = hidden"}
