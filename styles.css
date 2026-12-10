@@ -132,6 +132,7 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
   font-size: .72em; color: var(--muted);
 }
 .folio i { font-style: normal; margin: 0 .7em; opacity: .6; }
+.folio-bit { white-space: nowrap; }
 .folio.on-dark { color: rgba(255, 255, 255, .8); }
 .folio-no { font-variant-numeric: tabular-nums; }
 

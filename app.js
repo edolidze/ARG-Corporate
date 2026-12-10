@@ -293,9 +293,12 @@
   /* ---------- Drawing the pages ---------- */
 
   function footer(number, onDark) {
-    var bits = [s('brand_name'), s('phone'), s('website')].filter(Boolean).map(esc);
+    // Each item stays on one line, so a phone number never breaks in two when the footer wraps on a phone.
+    var bits = [s('brand_name'), s('phone'), s('email'), s('website')].filter(Boolean).map(function (t) {
+      return '<span class="folio-bit">' + esc(t) + '</span>';
+    });
     return '<footer class="folio' + (onDark ? ' on-dark' : '') + '"><span>' +
-      bits.join('<i aria-hidden="true">·</i>') + '</span><span class="folio-no">' + number + '</span></footer>';
+      bits.join('<i aria-hidden="true">·</i><wbr>') + '</span><span class="folio-no">' + number + '</span></footer>';
   }
 
   var render = {
