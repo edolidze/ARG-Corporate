@@ -372,8 +372,10 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: .18em; }
   html, body { background: none; }
   .topbar, .notice, .to-contents { display: none; }
   .stage { display: block; padding: 0; }
+  /* Sized to the printable area, not the paper: if the print dialog adds margins (Margins: Default, or
+     headers and footers), a fixed 7.5in slide no longer fits and its footer spills onto a blank page. */
   .slide {
-    width: 13.333in; height: 7.5in; aspect-ratio: auto;
+    width: 100vw; height: 100vh; aspect-ratio: auto;
     box-shadow: none; opacity: 1; transform: none; transition: none;
     break-after: page; break-inside: avoid;
   }
